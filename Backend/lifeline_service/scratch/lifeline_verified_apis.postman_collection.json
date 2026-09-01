@@ -1,0 +1,532 @@
+{
+	"info": {
+		"_postman_id": "8b5f3a07-8e6f-43fb-b0f1-0cc9a1d129a2",
+		"name": "LifeLine Verified APIs",
+		"description": "Collection of all refactored write and read APIs for Hospital operations and Ambulance Provider configurations, matching the secure /me patterns.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Hospital Flow",
+			"item": [
+				{
+					"name": "1. Register Hospital User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loginIdentifier\": \"test_hospital_admin_123\",\n  \"email\": \"admin@testhospital.com\",\n  \"phone\": \"9999888877\",\n  \"password\": \"Password123\",\n  \"role\": \"PATIENT\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Login Hospital User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loginIdentifier\": \"test_hospital_admin_123\",\n  \"password\": \"Password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Create Hospital Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orgType\": \"hospital\",\n  \"name\": \"City General Hospital\",\n  \"hospitalType\": \"GOVERNMENT\",\n  \"hospitalSpecialization\": \"Multi-Specialty\",\n  \"primaryPhone\": \"9999888877\",\n  \"email\": \"admin@testhospital.com\",\n  \"latitude\": 12.971598,\n  \"longitude\": 77.594562,\n  \"hasAmbulanceService\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/organizations/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"organizations",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Set Operating Hours",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"departmentType\": \"Emergency Ward\",\n  \"is24Hours\": true,\n  \"monday\": true,\n  \"tuesday\": true,\n  \"wednesday\": true,\n  \"thursday\": true,\n  \"friday\": true,\n  \"saturday\": true,\n  \"sunday\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/hospitals/me/operating-hours",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"hospitals",
+								"me",
+								"operating-hours"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. Add Accreditation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"accreditationType\": \"NABH\",\n  \"certificateNumber\": \"NABH-CERT-8877\",\n  \"validFrom\": \"2024-01-01\",\n  \"validUntil\": \"2029-01-01\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/hospitals/me/accreditations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"hospitals",
+								"me",
+								"accreditations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "6. View Accreditations (Public Lookup)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8081/api/hospitals/{{organizationId}}/accreditations",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"hospitals",
+								"{{organizationId}}",
+								"accreditations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Ambulance Provider Flow",
+			"item": [
+				{
+					"name": "1. Register Provider User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loginIdentifier\": \"test_ambulance_provider_123\",\n  \"email\": \"admin@testambulance.com\",\n  \"phone\": \"9999111122\",\n  \"password\": \"Password123\",\n  \"role\": \"DRIVER\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Login Provider User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"loginIdentifier\": \"test_ambulance_provider_123\",\n  \"password\": \"Password123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Create Provider Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"orgType\": \"ambulance_provider\",\n  \"providerSubtype\": \"organization\",\n  \"name\": \"Rapid Response Ambulances\",\n  \"primaryPhone\": \"9999111122\",\n  \"email\": \"admin@testambulance.com\",\n  \"latitude\": 12.971598,\n  \"longitude\": 77.594562\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/organizations/me",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"organizations",
+								"me"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Set Ambulance Service Config",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"providesAmbulanceService\": true,\n  \"service24x7\": true,\n  \"serviceRadiusKm\": 50.0,\n  \"averageResponseTimeMinutes\": 15,\n  \"baseFare\": 400.00,\n  \"perKmCharge\": 15.00,\n  \"waitingCharge\": 5.00,\n  \"oxygenEquipmentCharge\": 100.00,\n  \"ventilatorEquipmentCharge\": 400.00,\n  \"otherEquipmentCharge\": 0.00,\n  \"ambulanceEmergencyHelpline\": \"108-SPEED\",\n  \"financialAidAvailable\": false\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/ambulance-service-config",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulance-service-config"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. Add Payment Mode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paymentMode\": \"CASH\",\n  \"isEnabled\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/ambulance-payment-modes",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulance-payment-modes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "6. Add Fleet Count",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"ambulanceType\": \"BLS\",\n  \"fleetCount\": 5\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/ambulance-fleet-counts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulance-fleet-counts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "7. Register Ambulance",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"registrationNumber\": \"KA-03-MB-5678\",\n  \"ambulanceType\": \"BLS\",\n  \"modelMake\": \"Force Traveler\",\n  \"yearOfManufacture\": 2023,\n  \"insuranceValidUntil\": \"2027-12-31\",\n  \"fitnessValidUntil\": \"2028-12-31\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/ambulances",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulances"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "8. Get Ambulance Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8081/api/ambulances/{{ambulanceId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulances",
+								"{{ambulanceId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "9. Update Ambulance Details",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"registrationNumber\": \"KA-03-MB-5678\",\n  \"ambulanceType\": \"BLS\",\n  \"modelMake\": \"Force Traveler v2\",\n  \"yearOfManufacture\": 2024,\n  \"insuranceValidUntil\": \"2028-06-30\",\n  \"fitnessValidUntil\": \"2029-06-30\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/ambulances/{{ambulanceId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulances",
+								"{{ambulanceId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "10. Delete Ambulance",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{accessToken}}"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8081/api/ambulances/{{ambulanceId}}",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8081",
+							"path": [
+								"api",
+								"ambulances",
+								"{{ambulanceId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "accessToken",
+			"value": "YOUR_JWT_ACCESS_TOKEN_HERE"
+		},
+		{
+			"key": "organizationId",
+			"value": "YOUR_ORGANIZATION_UUID_HERE"
+		},
+		{
+			"key": "ambulanceId",
+			"value": "YOUR_AMBULANCE_UUID_HERE"
+		}
+	]
+}
